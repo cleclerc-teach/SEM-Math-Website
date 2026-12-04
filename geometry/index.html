@@ -1971,15 +1971,15 @@ S['5b_steps'] = { se: 'G.5B', name: 'Put construction steps in order (drop-down)
 S['5b_words'] = { se: 'G.5B', name: 'Which construction did they make?', w: 2, gen() {
   const who = pick(G.NAMES);
   const BANK = [
-    { name: 'Angle bisector', st: ['Draw an arc centered at the vertex of ∠ABC that crosses both sides.', 'From each crossing point, draw equal arcs that cross inside the angle.', 'Draw a ray from the vertex through the point where those arcs cross.'] },
-    { name: 'Perpendicular line through a given point', st: ['Draw an arc centered at point P so it crosses line ℓ twice.', 'From each crossing point, draw equal arcs that cross on the other side of ℓ.', 'Draw a line through P and the point where those arcs cross.'] },
-    { name: 'Segment bisector', st: ['Open the compass to more than half of ‾AB and draw arcs from A above and below the segment.', 'Using the same width, draw arcs from B that cross the first arcs.', 'Draw a line through the two crossing points and label where it meets ‾AB as M.'] },
-    { name: 'Congruent segment', st: ['Draw a ray with endpoint P.', 'Set the compass point on J and the pencil on K.', 'Without changing the width, put the compass point on P and draw an arc that crosses the ray at Q.'] },
-    { name: 'Parallel line through a given point', st: ['Draw a line through point P that crosses line ℓ at point Q.', 'Copy the angle formed at Q so that it has its vertex at P, in the same position.', 'Draw the line through P that forms the copied angle.'] }
+    { name: 'Angle bisector', given: '∠ABC is drawn, with its vertex at B.', st: ['Draw an arc centered at B that crosses both sides of ∠ABC.', 'From each point where that arc crosses a side, draw equal arcs that cross inside the angle.', 'Draw a ray from B through the point where those arcs cross.'] },
+    { name: 'Perpendicular line through a given point', given: 'Line ℓ is drawn, and point P is not on line ℓ.', st: ['Draw an arc centered at P so it crosses line ℓ at two points.', 'From each of those two points, draw equal arcs that cross on the other side of ℓ.', 'Draw a line through P and the point where those arcs cross.'] },
+    { name: 'Segment bisector', given: '‾AB is drawn, with endpoints A and B.', st: ['Open the compass to more than half of ‾AB and draw arcs from A above and below the segment.', 'Using the same width, draw arcs from B that cross the first arcs.', 'Draw a line through the two crossing points and label where it meets ‾AB as M.'] },
+    { name: 'Congruent segment', given: '‾JK is drawn, with endpoints J and K. Point P is somewhere else on the page.', st: ['Draw a ray with endpoint P.', 'Put the compass point on J and open the compass so the pencil is on K, the other endpoint of ‾JK.', 'Without changing the width, put the compass point on P and draw an arc that crosses the ray. Label that point Q.'] },
+    { name: 'Parallel line through a given point', given: 'Line ℓ is drawn, and point P is not on line ℓ.', st: ['Draw a line through P that crosses line ℓ. Label that crossing point Q.', 'Copy the angle formed at Q so that it has its vertex at P, in the same position.', 'Draw the line through P that forms the copied angle.'] }
   ];
   const B = pick(BANK), pool = CNAMES.filter(n => n !== B.name && !(B.name === 'Segment bisector' && n === 'Perpendicular bisector'));
   const fx = s => s.replace(/‾(\w\w)/g, '`‾$1`').replace(/∠(\w{3})/g, '`∠$1`');
-  return { type: 'mc', lead: `${who} used a compass and straightedge and followed these three steps.`, box: B.st.map((s, i) => `${i + 1}. ${fx(s)}`).join('<br>'), q: `Which construction did ${who} make?`, choices: mc({ t: B.name }, sample(pool, 3).map(n => ({ t: n, why: CWHY[n] }))),
+  return { type: 'mc', lead: `${who} used a compass and straightedge and followed these three steps.`, box: `<b>Given:</b> ${fx(B.given)}<br>` + B.st.map((s, i) => `${i + 1}. ${fx(s)}`).join('<br>'), q: `Which construction did ${who} make?`, choices: mc({ t: B.name }, sample(pool, 3).map(n => ({ t: n, why: CWHY[n] }))),
     hint: 'Picture the arcs. What is being copied, bisected, or crossed?', steps: [[`These are the steps for: <b>${B.name}</b>.`, null]] };
 } };
 })(GEO);
