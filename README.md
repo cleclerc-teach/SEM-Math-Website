@@ -22,6 +22,14 @@ Adapted with permission from Troy's site (weloveadamsonmath.github.io/GeometryAC
 | `index.html` | The home page (course cards) | No |
 | `geometry/index.html` | The whole Geometry site | No |
 | `algebra2/index.html` | The whole Algebra 2 site | No |
+| `practice/` | Skill Practice: class activities that are not ACP review (not logged to the sheet) | No |
+
+## Skill Practice (not ACP review)
+
+The home page links to `practice/index.html`, which lists the activities in `skillPractice` in `settings.js`,
+grouped by course. The first one is `practice/triangle-congruence.html` (SSS, SAS, ASA, AAS, HL, hidden congruent
+parts, and both together). To add an activity, put its page in `practice/` and add a line to `skillPractice`.
+These pages send nothing to the Google Sheet.
 
 ## Adding a course later (e.g. Algebra 2)
 
