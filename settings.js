@@ -27,6 +27,13 @@ window.SITE_SETTINGS = {
     // Algebra 2 has its own class choices (periods) and a preselected default.
     { name: 'Algebra 2', folder: 'algebra2/index.html', test: 'Semester 1 ACP', blurb: 'Lessons and practice for all 14 TEKS, plus a mixed review weighted like the ACP.', ready: true,
       classLabel: 'Class', periods: ["Ms. Leclerc's Student", 'Other'], defaultPeriod: "Ms. Leclerc's Student" }
+  ],
+
+  // The Skill Practice section (not ACP review). Each activity is a page in the practice/ folder.
+  // To add one, put its page in practice/ and add a line here. Activities are grouped by course.
+  skillPractice: [
+    { course: 'Geometry', topic: 'Congruent triangles', name: 'Triangle Congruence Shortcuts', file: 'triangle-congruence.html',
+      blurb: 'Name the shortcut (SSS, SAS, ASA, AAS, HL), find the hidden congruent parts, then put both together.' }
   ]
 
 };
